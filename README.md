@@ -1,36 +1,80 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SmileCraft Dental — Portfolio Website
+
+A premium one-page dental clinic website built with Next.js 14, TypeScript, Tailwind CSS, and Framer Motion. Designed as a portfolio piece to showcase modern healthcare and service-business web development.
+
+## Features
+
+- Fully responsive, mobile-first design
+- Smooth scroll navigation with sticky blur navbar
+- Framer Motion animations (scroll reveal, carousel, accordion, page loader)
+- 11 complete sections: Hero, About, Services, Why Us, Dentist, Booking, Testimonials, Gallery, FAQ, Contact, Footer
+- SEO metadata and JSON-LD structured data
+- Static export ready for GitHub Pages
+
+## Tech Stack
+
+- [Next.js 14](https://nextjs.org/) (App Router)
+- [TypeScript](https://www.typescriptlang.org/)
+- [Tailwind CSS](https://tailwindcss.com/)
+- [Framer Motion](https://www.framer.com/motion/)
+- [Lucide React](https://lucide.dev/) icons
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Build for Production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+```
 
-## Learn More
+Static files are output to the `out/` directory.
 
-To learn more about Next.js, take a look at the following resources:
+## Deploy to GitHub Pages
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Push this repo to GitHub
+2. Go to **Settings → Pages → Build and deployment → Source** and select **GitHub Actions**
+3. On push to `main`, the workflow builds and deploys automatically
+4. Your site will be at `https://<username>.github.io/<repo-name>/`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The workflow sets `NEXT_PUBLIC_BASE_PATH=/<repo-name>` automatically.
 
-## Deploy on Vercel
+### Local build with base path
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+If your repo is named `dentist`:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+# Windows PowerShell
+$env:NEXT_PUBLIC_BASE_PATH="/dentist"; npm run build
+
+# macOS/Linux
+NEXT_PUBLIC_BASE_PATH=/dentist npm run build
+```
+
+### User/organization site (username.github.io)
+
+For a root domain site, leave `NEXT_PUBLIC_BASE_PATH` empty when building.
+
+## Project Structure
+
+```
+app/              # Layout, page, global styles
+components/
+  layout/         # Navbar, Footer, PageLoader, MobileMenu
+  sections/       # Page sections
+  ui/             # Reusable UI components
+lib/
+  constants.ts    # All site content and data
+  animations.ts   # Framer Motion variants
+  utils.ts        # cn() helper
+```
+
+## License
+
+Portfolio demo — fictional clinic for demonstration purposes.
